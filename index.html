@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول موريشيوس 14 يوم - تصميم منظم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #313131 0%, #2e2e2e 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('https://c4.wallpaperflare.com/wallpaper/172/1014/454/underwater-waterfall-in-le-morne-brabant-mauritius-known-as-the-white-island-paradise-island-in-the-indian-ocean-near-the-coast-of-madagascar-2560%C3%971440-wallpaper-preview.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 10rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .day-section {
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .day-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .day-number {
+            display: inline-block;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            margin: 0 auto 1rem;
+            border: 5px solid white;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .day-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .day-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            color: #ffd700;
+        }
+        
+        .activities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .activity-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            color: #333;
+            position: relative;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        
+        .activity-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .activity-card:hover .activity-image {
+            transform: scale(1.1);
+        }
+        
+        .activity-content {
+            padding: 1.5rem;
+        }
+        
+        .activity-time {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .activity-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #2c3e50;
+        }
+        
+        .activity-description {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .coffee-card {
+            border-top: 5px solid #ff9800;
+        }
+        
+        .coffee-card .activity-time {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+        }
+        
+        .shopping-card {
+            border-top: 5px solid #e91e63;
+        }
+        
+        .shopping-card .activity-time {
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+        }
+        
+        .main-activity-card {
+            border-top: 5px solid #4ecdc4;
+        }
+        
+        .floating-icon {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 2rem;
+            background: rgba(255,255,255,0.9);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .summary-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .activities-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .day-number {
+                width: 100px;
+                height: 100px;
+                font-size: 2rem;
+            }
+            
+            .day-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <h1 class="text-7xl font-bold mb-6" style="font-family: 'Amiri', serif;">🏝️ موريشيوس</h1>
+        <p class="text-3xl mb-4 opacity-90">رحلة 14 يوم في موريشيوس الاستوائية</p>
+        <p class="text-xl opacity-70">مع استراحات قهوة يومية وتجارب لا تُنسى</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- Day 1 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number">1</div>
+                <h2 class="day-title">يوم الوصول المنطقة الجنوبية</h2>
+                <p class="day-subtitle">Preskil Island Resort</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">✈️</div>
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="مطار" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 09:00</div>
+                        <h3 class="activity-title">وصول مطار SSR</h3>
+                        <p class="activity-description">استقبال VIP في المطار والانتقال المريح للفندق الفاخر مع خدمة النقل الخاصة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏨</div>
+                    <img src="data:image/jpeg;base64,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" alt="فندق" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 09:30</div>
+                        <h3 class="activity-title">انتقال للفندق + تسجيل دخول</h3>
+                        <p class="activity-description">الوصول لفندق Preskil وإجراءات تسجيل الدخول السريعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">😴</div>
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="استراحة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:30 – 12:00</div>
+                        <h3 class="activity-title">استراحة بعد السفر</h3>
+                        <p class="activity-description">وقت للراحة والاستعداد للمغامرة القادمة، مع إمكانية الاستمتاع بمرافق الفندق</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">12:00 – 13:00</div>
+                        <h3 class="activity-title">غداء في Le Preskil</h3>
+                        <p class="activity-description">وجبة غداء لذيذة في مطعم الفندق مع إطلالة رائعة على المحيط</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏊</div>
+                    <img src="https://mauritius-direct.com/wp-content/uploads/2020/03/Beaches_Trou-aux-Biches.jpg" alt="شاطئ" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">13:00 – 17:00</div>
+                        <h3 class="activity-title">استرخاء على الشاطئ/مسبح</h3>
+                        <p class="activity-description">وقت للاستمتاع بالمياه الفيروزية الصافية والاسترخاء تحت أشعة الشمس</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">17:00 – 18:00</div>
+                        <h3 class="activity-title">Café Lakaz</h3>
+                        <p class="activity-description">قهوة ترحيبية مميزة مع إطلالة خلابة على المحيط الهندي وأجواء استوائية رائعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍽️</div>
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="عشاء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">19:00 – 20:30</div>
+                        <h3 class="activity-title">عشاء في Le Preskil</h3>
+                        <p class="activity-description">تجربة طعام فاخرة مع المأكولات المحلية والعالمية في أجواء رومانسية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #4ecdc4, #45b7d1);">2</div>
+                <h2 class="day-title">شرق الجزيرة + قهوة</h2>
+                <p class="day-subtitle">جولة سياحية مع قهوة مميزة</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور شهي ومتنوع لبداية يوم مليء بالمغامرات</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🗺️</div>
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="جولة سياحية" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">08:00 – 12:00</div>
+                        <h3 class="activity-title">جولة شرق الجزيرة</h3>
+                        <p class="activity-description">استكشاف المعالم الطبيعية والثقافية الخلابة في الجانب الشرقي من الجزيرة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">10:30 – 11:00</div>
+                        <h3 class="activity-title">Vida e Caffè (Blue Bay)</h3>
+                        <p class="activity-description">قهوة منتصف الصباح في Blue Bay الساحرة مع إطلالة على المياه الفيروزية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">12:30 – 13:30</div>
+                        <h3 class="activity-title">غداء في Chez Tino</h3>
+                        <p class="activity-description">تجربة طعام محلية أصيلة في مطعم Chez Tino المشهور</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏖️</div>
+                    <img src="https://mauritius-direct.com/wp-content/uploads/2020/03/Beaches_Trou-aux-Biches.jpg" alt="شاطئ" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">14:00 – 17:00</div>
+                        <h3 class="activity-title">استرخاء شاطئ/مسبح</h3>
+                        <p class="activity-description">وقت للاستمتاع والاسترخاء في أجواء استوائية هادئة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🚶</div>
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="تمشية" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">17:30 – 18:00</div>
+                        <h3 class="activity-title">تمشية + كوفي</h3>
+                        <p class="activity-description">تمشية مسائية هادئة مع قهوة خفيفة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">3</div>
+                <h2 class="day-title">مغامرة الدلافين</h2>
+                <p class="day-subtitle">Dolphins + Île aux Bénitiers</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🌅</div>
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="استيقاظ" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">06:00 – 06:30</div>
+                        <h3 class="activity-title">استيقاظ مبكر</h3>
+                        <p class="activity-description">استيقاظ مبكر للاستعداد لمغامرة الدلافين الرائعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🐬</div>
+                    <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/06/73/23/df.jpg" alt="دلافين" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">06:30 – 09:00</div>
+                        <h3 class="activity-title">مشاهدة الدلافين</h3>
+                        <p class="activity-description">تجربة سحرية لا تُنسى مع الدلافين البرية في بيئتها الطبيعية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏝️</div>
+                    <img src="https://catamarancruisesmauritius.com/images/ile-aux-benitiers.jpg" alt="جزيرة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 12:00</div>
+                        <h3 class="activity-title">Île aux Bénitiers</h3>
+                        <p class="activity-description">جزيرة خاصة بمياه كريستالية وشواطئ رملية بيضاء ناعمة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">12:30 – 13:30</div>
+                        <h3 class="activity-title">غداء في Bénitiers Beach Restaurant</h3>
+                        <p class="activity-description">غداء شهي على الشاطئ مع أطباق بحرية طازجة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏊</div>
+                    <img src="https://mauritius-direct.com/wp-content/uploads/2020/03/Beaches_Trou-aux-Biches.jpg" alt="سباحة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">14:00 – 16:00</div>
+                        <h3 class="activity-title">سباحة واستراحة</h3>
+                        <p class="activity-description">وقت للسباحة والاستمتاع بالمياه الصافية والاسترخاء</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">16:00 – 16:30</div>
+                        <h3 class="activity-title">Espresso Bar Tamarin</h3>
+                        <p class="activity-description">قهوة بعد الظهر مع إطلالة ساحرة على المحيط</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">4</div>
+                <h2 class="day-title">مغامرة الطبيعة</h2>
+                <p class="day-subtitle">Casela Nature Park</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور مغذي للاستعداد ليوم مليء بالمغامرات في الطبيعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🦁</div>
+                    <img src="https://www.everlastingwandering.com/wp-content/uploads/2024/12/img_0912-1024x683.jpg" alt="سفاري" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 12:00</div>
+                        <h3 class="activity-title">Casela Nature Park – سفاري وزحليقة</h3>
+                        <p class="activity-description">مغامرة مثيرة مع الحيوانات البرية وأنشطة مشوقة في الطبيعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">12:00 – 13:00</div>
+                        <h3 class="activity-title">غداء داخل Casela Café</h3>
+                        <p class="activity-description">غداء في قلب الطبيعة مع أجواء برية رائعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🎯</div>
+                    <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/10/7e/94/c5.jpg" alt="أنشطة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">13:00 – 15:00</div>
+                        <h3 class="activity-title">أنشطة إضافية</h3>
+                        <p class="activity-description">المزيد من الأنشطة المثيرة والتجارب الفريدة في الحديقة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">15:30 – 16:30</div>
+                        <h3 class="activity-title">Chelsea's Cup N Cake</h3>
+                        <p class="activity-description">قهوة وحلويات لذيذة في أجواء مريحة وودية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏨</div>
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فندق" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">17:00 – 18:00</div>
+                        <h3 class="activity-title">العودة للفندق + استرخاء</h3>
+                        <p class="activity-description">العودة للفندق والاستمتاع بوقت هادئ للاسترخاء</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">5</div>
+                <h2 class="day-title">انتقال Shangri-La + Île aux Cerfs</h2>
+                <p class="day-subtitle">فندق جديد + جزيرة الأنشطة</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور الوداع في Preskil قبل الانتقال للفندق الجديد</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🚗</div>
+                    <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/295687644.jpg?k=854588d81e5898a1d0e70571a7cc1c2f0f1f4887b1c716efa468506c82f3879d&o=&hp=1" alt="انتقال" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">08:00 – 10:00</div>
+                        <h3 class="activity-title">انتقال Shangri-La Le Touessrok</h3>
+                        <p class="activity-description">انتقال مريح للفندق الفاخر الجديد مع إطلالات خلابة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏝️</div>
+                    <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="جزيرة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">10:30 – 16:00</div>
+                        <h3 class="activity-title">Île aux Cerfs – أنشطة بحرية + غداء</h3>
+                        <p class="activity-description">يوم كامل في جزيرة الأنشطة مع رياضات مائية وغداء شهي</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">16:00 – 16:30</div>
+                        <h3 class="activity-title">قهوة جزيرة</h3>
+                        <p class="activity-description">قهوة منعشة في أجواء الجزيرة الاستوائية الساحرة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">💆</div>
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="سبا" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">18:00 – 19:00</div>
+                        <h3 class="activity-title">سبا</h3>
+                        <p class="activity-description">جلسة استرخاء وتدليك في سبا الفندق الفاخر</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍽️</div>
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="عشاء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">19:30 – 21:00</div>
+                        <h3 class="activity-title">عشاء في Kanusan Restaurant</h3>
+                        <p class="activity-description">عشاء فاخر في مطعم Kanusan المشهور بأطباقه الآسيوية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 6 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">6</div>
+                <h2 class="day-title">Chamarel + Black River Gorges</h2>
+                <p class="day-subtitle">الأرض الملونة + الغابات المطيرة</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور مغذي للاستعداد لاستكشاف عجائب الطبيعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🌿</div>
+                    <img src="https://www.chamarel7colouredearth.com/images/chamarel_waterfall.jpg" alt="غابة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 11:00</div>
+                        <h3 class="activity-title">Black River Gorges</h3>
+                        <p class="activity-description">استكشاف الغابات المطيرة والطبيعة البرية الخلابة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🌈</div>
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/39/a6/4a/the-undulating-strips.jpg?w=1200&h=-1&s=1" alt="شاماريل" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">11:30 – 13:30</div>
+                        <h3 class="activity-title">Chamarel Seven Coloured Earth + شلال</h3>
+                        <p class="activity-description">مشاهدة الأرض الملونة السبعة والشلالات الرائعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://media-cdn.tripadvisor.com/media/photo-m/1280/2d/b9/d1/65/general-view-of-le-chamarel.jpg" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">13:30 – 14:30</div>
+                        <h3 class="activity-title">غداء في Le Chamarel Restaurant</h3>
+                        <p class="activity-description">غداء مع إطلالة بانورامية على المناظر الطبيعية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://www.mauritiusproducts.com/images/cafe-chamarel-coffe-6.jpg" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">15:00 – 16:00</div>
+                        <h3 class="activity-title">Chamarel Coffee Plantation</h3>
+                        <p class="activity-description">جولة في مزرعة القهوة وتذوق أفضل أنواع القهوة المحلية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">💆</div>
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="سبا" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">17:00 – 18:00</div>
+                        <h3 class="activity-title">العودة للفندق + سبا</h3>
+                        <p class="activity-description">العودة للفندق مع جلسة استرخاء في السبا</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍽️</div>
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="عشاء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">19:00 – 20:30</div>
+                        <h3 class="activity-title">عشاء في Raffles Restaurant</h3>
+                        <p class="activity-description">عشاء فاخر في مطعم Raffles مع أجواء رومانسية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 7 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">7</div>
+                <h2 class="day-title">Helicopter Tour + استرخاء</h2>
+                <p class="day-subtitle">جولة جوية + يوم استرخاء</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور مميز للاستعداد لتجربة الطيران الرائعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🚁</div>
+                    <img src="https://corailhelico-mu.com/wp-content/uploads/2023/10/maurice-vol-circuit-helico.jpg.webp" alt="هليكوبتر" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 11:00</div>
+                        <h3 class="activity-title">جولة هليكوبتر</h3>
+                        <p class="activity-description">جولة جوية خلابة لمشاهدة موريشيوس من السماء</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://q-xx.bstatic.com/xdata/images/hotel/max500/295687685.jpg?k=f1358c0d30a22fc87c9a699d5b18fb4cb1e63d05e7ea811927f1a6c98284c326&o=" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">12:00 – 13:00</div>
+                        <h3 class="activity-title">غداء في Shangri-La</h3>
+                        <p class="activity-description">غداء فاخر في مطعم الفندق مع إطلالة رائعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">💆</div>
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="سبا" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">14:00 – 17:00</div>
+                        <h3 class="activity-title">سبا واستراحة</h3>
+                        <p class="activity-description">يوم استرخاء كامل في السبا مع علاجات مميزة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://www.luxresorts.com/media/tuhpvzl0/lgg_beach-rouge_2.jpg?width=704&height=440&v=1dc050ef425c7f0" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">17:00 – 18:00</div>
+                        <h3 class="activity-title">LUX Café</h3>
+                        <p class="activity-description">قهوة فاخرة في أجواء هادئة ومريحة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">💕</div>
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="عشاء رومانسي" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">19:00 – 20:30</div>
+                        <h3 class="activity-title">عشاء رومانسي</h3>
+                        <p class="activity-description">عشاء رومانسي خاص تحت النجوم مع إطلالة على المحيط</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 8 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">8</div>
+                <h2 class="day-title">Bois Chéri Tea Factory + Sugar Museum</h2>
+                <p class="day-subtitle">مصنع الشاي + متحف السكر</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور شهي للاستعداد لاستكشاف تاريخ الشاي والسكر</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍃</div>
+                    <img src="https://mediaim.expedia.com/destination/2/ce9126a65438a97b5be94efb44fad893.jpg" alt="مصنع شاي" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 12:00</div>
+                        <h3 class="activity-title">Bois Chéri Tea Factory</h3>
+                        <p class="activity-description">جولة في مصنع الشاي العريق وتذوق أفضل أنواع الشاي</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">12:30 – 13:30</div>
+                        <h3 class="activity-title">غداء في مطعم ريفي</h3>
+                        <p class="activity-description">غداء تقليدي في مطعم ريفي أصيل بأجواء محلية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏛️</div>
+                    <img src="https://mauritiusattractions.com/content/images/gallery/99/7-history-of-sugar-in-mauritius.jpg" alt="متحف" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">14:00 – 16:00</div>
+                        <h3 class="activity-title">Sugar Museum</h3>
+                        <p class="activity-description">استكشاف تاريخ صناعة السكر في موريشيوس</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1q58GXHpMWW3ukTJOiwe8njCKJwbcTD4glg&s" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">16:30 – 17:00</div>
+                        <h3 class="activity-title">Moka Coffee Spot</h3>
+                        <p class="activity-description">قهوة مميزة في بقعة هادئة وجميلة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 9 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">9</div>
+                <h2 class="day-title">Beach Hopping</h2>
+                <p class="day-subtitle">Flic en Flac + Le Morne</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور في Shangri-La</h3>
+                        <p class="activity-description">فطور فاخر للاستعداد ليوم الشواطئ الرائعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🚗</div>
+                    <img src="https://vacancesmaurice.com/content/images/gallery/1597/flic-en-flac-beach%20(1).jpg" alt="انتقال" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">08:00 – 09:00</div>
+                        <h3 class="activity-title">انتقال إلى Flic en Flac Beach</h3>
+                        <p class="activity-description">رحلة مريحة إلى أحد أجمل شواطئ الجزيرة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏖️</div>
+                    <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/517935175.jpg?k=3b18dbfbb541c07586d3ffedcb13df5df2ddfa01a41fa4ef10972831fc44e6ae&o=&hp=1" alt="شاطئ" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 12:00</div>
+                        <h3 class="activity-title">استرخاء وسباحة في Flic en Flac</h3>
+                        <p class="activity-description">الاستمتاع بالمياه الصافية والرمال البيضاء الناعمة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/b5/b9/fd/caption.jpg?w=900&h=500&s=1" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">12:30 – 13:30</div>
+                        <h3 class="activity-title">غداء في Flic en Flac Beach Restaurant</h3>
+                        <p class="activity-description">غداء بحري طازج مع إطلالة مباشرة على الشاطئ</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🚗</div>
+                    <img src="https://www.worldbeachguide.com/photos/le-morne-mauritius.jpg" alt="انتقال" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">13:30 – 14:00</div>
+                        <h3 class="activity-title">انتقال إلى Le Morne Beach</h3>
+                        <p class="activity-description">الانتقال إلى شاطئ Le Morne الشهير</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏔️</div>
+                    <img src="https://live.staticflickr.com/65535/52275892578_7337fbda5e_c.jpg" alt="لو مورن" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">14:00 – 16:00</div>
+                        <h3 class="activity-title">استرخاء وسباحة في Le Morne</h3>
+                        <p class="activity-description">الاستمتاع بالشاطئ مع إطلالة على جبل Le Morne الشهير</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">16:00 – 16:30</div>
+                        <h3 class="activity-title">قهوة في Le Morne Café</h3>
+                        <p class="activity-description">قهوة مع إطلالة خلابة على الجبل والمحيط</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 10 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">10</div>
+                <h2 class="day-title">Ebony Forest + Plaine Sophie</h2>
+                <p class="day-subtitle">محمية الأبنوس + المشي في الطبيعة</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور مغذي للاستعداد لاستكشاف الطبيعة البرية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🌳</div>
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/bd/3e/fd/immerse-yourself-and.jpg?w=900&h=500&s=1" alt="محمية" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 12:00</div>
+                        <h3 class="activity-title">Ebony Forest Reserve</h3>
+                        <p class="activity-description">استكشاف محمية الأبنوس والحياة البرية النادرة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">12:30 – 13:30</div>
+                        <h3 class="activity-title">غداء في مطعم Ebony Forest</h3>
+                        <p class="activity-description">غداء في قلب الطبيعة مع أجواء هادئة ومنعشة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🚶</div>
+                    <img src="https://www.exploremauritius.org/wp-content/gallery/sophie/IMG_5367-1024x768.jpg" alt="مشي" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">14:00 – 16:00</div>
+                        <h3 class="activity-title">Plaine Sophie Nature Walk</h3>
+                        <p class="activity-description">مشي في الطبيعة واستكشاف النباتات والحيوانات المحلية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://lechamarelrestaurant.com/media/ibihiecl/lechamarelrestaurant00.jpg" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">16:00 – 16:30</div>
+                        <h3 class="activity-title">Café Chamarel</h3>
+                        <p class="activity-description">قهوة في أجواء طبيعية خلابة مع إطلالة رائعة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 11 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">11</div>
+                <h2 class="day-title">Bassin Vert + 7 Cascades</h2>
+                <p class="day-subtitle">الشلالات والمغامرات المائية</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور قوي للاستعداد ليوم مليء بالمغامرات المائية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">💧</div>
+                    <img src="https://i.ytimg.com/vi/aEh6grhkvr0/maxresdefault.jpg" alt="شلال" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 11:00</div>
+                        <h3 class="activity-title">Bassin Vert Waterfall</h3>
+                        <p class="activity-description">زيارة شلال Bassin Vert الخلاب والسباحة في المياه الطبيعية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🥾</div>
+                    <img src="https://www.letsventureout.com/wp-content/uploads/2020/02/twin-waterfalls-tamarind-falls-mauritius-7-cascades.jpg" alt="مشي جبلي" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">11:30 – 15:00</div>
+                        <h3 class="activity-title">7 Cascades Hike</h3>
+                        <p class="activity-description">مغامرة المشي لاستكشاف الشلالات السبعة الرائعة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">15:30 – 16:30</div>
+                        <h3 class="activity-title">Café de la Vallée</h3>
+                        <p class="activity-description">قهوة منعشة في وادي جميل بعد المغامرة الشاقة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 12 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">12</div>
+                <h2 class="day-title">Odysseo Oceanarium + Port Louis</h2>
+                <p class="day-subtitle">عالم البحار + العاصمة</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور مميز للاستعداد لاستكشاف عالم البحار</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🐠</div>
+                    <img src="https://mauritiusattractions.com/content/images/gallery/1647/odysseo-oceanarium%20(1).jpg" alt="أكواريوم" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 13:00</div>
+                        <h3 class="activity-title">Odysseo Oceanarium</h3>
+                        <p class="activity-description">رحلة مذهلة في عالم تحت الماء مع الأسماك الاستوائية والشعاب المرجانية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://static.wixstatic.com/media/ce0c48_7cad65dbe7554d468769e60c07de6bb2~mv2.jpg/v1/fill/w_640,h_592,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ce0c48_7cad65dbe7554d468769e60c07de6bb2~mv2.jpg" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">13:00 – 14:00</div>
+                        <h3 class="activity-title">غداء في Dimashk او مطعم Red Phoenix Restaurantالفاخر</h3>
+                        <p class="activity-description">غداء لذيذ في مطعم Red Phoenix Restaurant الفاخر او في مطعمDimashk مأكولات سورية </p>
+                    </div>
+                </div>
+                
+                <div class="activity-card shopping-card">
+                    <div class="floating-icon">🛍️</div>
+                    <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="تسوق" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">14:00 – 15:30</div>
+                        <h3 class="activity-title">تسوق خفيف Port Louis</h3>
+                        <p class="activity-description">تسوق الهدايا والتذكارات في أسواق العاصمة النابضة بالحياة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">15:30 – 16:30</div>
+                        <h3 class="activity-title">Chelsea's Cup n Cake</h3>
+                        <p class="activity-description">استراحة قهوة مميزة بعد جولة التسوق مع حلويات شهية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏨</div>
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فندق" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">17:30 – 18:30</div>
+                        <h3 class="activity-title">العودة للفندق</h3>
+                        <p class="activity-description">العودة المريحة للفندق والاستعداد للعشاء</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 13 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">13</div>
+                <h2 class="day-title">Bagatelle Mall + يوم حر</h2>
+                <p class="day-subtitle">تسوق فاخر + استرخاء</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور</h3>
+                        <p class="activity-description">فطور مميز للاستعداد ليوم التسوق والاستمتاع</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card shopping-card">
+                    <div class="floating-icon">🛍️</div>
+                    <img src="https://voilahotel.mu/media/4asljdhy/bagatelle-1.jpg?anchor=center&mode=crop&width=1696&height=954&rnd=133893428605830000" alt="تسوق" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">09:00 – 13:00</div>
+                        <h3 class="activity-title">تسوق في Bagatelle Mall</h3>
+                        <p class="activity-description">تسوق فاخر في أكبر مول في موريشيوس مع أفضل الماركات العالمية والمحلية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍴</div>
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">13:00 – 14:00</div>
+                        <h3 class="activity-title">غداء في سوق Bagatelle</h3>
+                        <p class="activity-description">غداء في La Rose de Damas مطعم المأكولات العربية اوThe Sea Folksمطعم بحري اوNando's Bagatelle Bagatelle</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card coffee-card">
+                    <div class="floating-icon">☕</div>
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipPGoaoE8UQ0C0M6kaQggAcg2NRJPa1NQlAlBqnv=w408-h306-k-no" alt="قهوة" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">14:00 – 15:00</div>
+                        <h3 class="activity-title">Artisan Coffee –في سوق Bagatelle</h3>
+                        <p class="activity-description">قهوة مميزة في Artisan Coffee مع أجواء عصرية ومريحة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏊</div>
+                    <img src="https://q-xx.bstatic.com/xdata/images/hotel/max500/295687685.jpg?k=f1358c0d30a22fc87c9a699d5b18fb4cb1e63d05e7ea811927f1a6c98284c326&o=" alt="استرخاء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">15:30 – 18:00</div>
+                        <h3 class="activity-title">استرخاء شاطئ/مسبح الفندق</h3>
+                        <p class="activity-description">وقت حر للاستمتاع بالشاطئ أو المسبح والاسترخاء التام</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">💕</div>
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="عشاء رومانسي" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">19:00 – 20:30</div>
+                        <h3 class="activity-title">عشاء رومانسي في Raffles</h3>
+                        <p class="activity-description">عشاء رومانسي فاخر في مطعم Raffles مع أجواء ساحرة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">😴</div>
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="نوم" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">21:00 – 22:30</div>
+                        <h3 class="activity-title">نوم مبكر</h3>
+                        <p class="activity-description">راحة مبكرة للاستعداد لليوم الأخير في موريشيوس</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 14 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-number" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">14</div>
+                <h2 class="day-title">الراحة + التحضير للمغادرة</h2>
+                <p class="day-subtitle">اليوم الأخير في موريشيوس</p>
+            </div>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍳</div>
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فطور" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">07:00 – 08:00</div>
+                        <h3 class="activity-title">فطور الوداع</h3>
+                        <p class="activity-description">فطور أخير في موريشيوس الاستوائية مع إطلالة رائعة على المحيط</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏖️</div>
+                    <img src="https://q-xx.bstatic.com/xdata/images/hotel/max500/295687685.jpg?k=f1358c0d30a22fc87c9a699d5b18fb4cb1e63d05e7ea811927f1a6c98284c326&o=" alt="شاطئ" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">08:30 – 12:00</div>
+                        <h3 class="activity-title">استرخاء على الشاطئ + سباحة</h3>
+                        <p class="activity-description">آخر لحظات الاستمتاع بالمياه الفيروزية والشاطئ الرملي الأبيض</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🍽️</div>
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="غداء" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">12:30 – 13:30</div>
+                        <h3 class="activity-title">غداء خفيف في الفندق</h3>
+                        <p class="activity-description">وجبة خفيفة ولذيذة قبل التحضير للمغادرة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🧳</div>
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="حقائب" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">14:00 – 15:30</div>
+                        <h3 class="activity-title">تجهيز الحقائب + تسجيل خروج</h3>
+                        <p class="activity-description">تحضير الحقائب وإجراءات تسجيل الخروج من الفندق</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">✈️</div>
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="مطار" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">16:00</div>
+                        <h3 class="activity-title">التوجه للمطار + مغادرة</h3>
+                        <p class="activity-description">وداع موريشيوس والانطلاق مع ذكريات لا تُنسى من الجنة الاستوائية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accommodation Details -->
+        <div class="summary-section">
+            <h2 class="text-5xl font-bold mb-4" style="font-family: 'Amiri', serif;">🏨 تفاصيل الإقامة</h2>
+            <p class="text-xl opacity-80 mb-8">فنادق فاخرة مع إطلالات خلابة على المحيط الهندي</p>
+            
+            <div class="activities-container">
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏨</div>
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فندق بريسكيل" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">الأيام 1-4</div>
+                        <h3 class="activity-title">Preskil Island Resort</h3>
+                        <p class="activity-description">4 ليالي في منتجع فاخر على الساحل الجنوبي مع شاطئ خاص ومرافق عالمية المستوى</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card main-activity-card">
+                    <div class="floating-icon">🏨</div>
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="فندق شانغريلا" class="activity-image" onerror="this.style.display='none';">
+                    <div class="activity-content">
+                        <div class="activity-time">الأيام 5-14</div>
+                        <h3 class="activity-title">Shangri-La Le Touessrok</h3>
+                        <p class="activity-description">10 ليالي في أفخم منتجعات موريشيوس على الساحل الشرقي مع جزيرة خاصة وسبا عالمي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trip Summary -->
+        <div class="summary-section">
+            <h2 class="text-5xl font-bold mb-4" style="font-family: 'Amiri', serif;">📊 ملخص الأنشطة</h2>
+            <p class="text-xl opacity-80 mb-8">تنوع مثالي بين المغامرة والاسترخاء والثقافة</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">🏖️</div>
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">رحلات شواطئ</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🌿</div>
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">مغامرات طبيعة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🏛️</div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">جولات ثقافية</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🛍️</div>
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">أيام تسوق</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">☕</div>
+                    <div class="stat-number">13</div>
+                    <div class="stat-label">مقهى مميز</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">💆</div>
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">جلسات سبا</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🚁</div>
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">جولة هليكوبتر</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🐬</div>
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">مغامرة دلافين</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Tips -->
+        <div class="summary-section">
+            <h2 class="text-5xl font-bold mb-4" style="font-family: 'Amiri', serif;">💡 نصائح مهمة للرحلة</h2>
+            <p class="text-xl opacity-80 mb-8">إرشادات أساسية لضمان رحلة مثالية</p>
+            
+            <div class="activities-container">
+                <div class="activity-card" style="border-top: 5px solid #4CAF50;">
+                    <div class="floating-icon">✅</div>
+                    <div class="activity-content">
+                        <h3 class="activity-title" style="color: #4CAF50;">تنظيم الأنشطة</h3>
+                        <p class="activity-description">عادةً يمكنك عمل 2-3 أنشطة رئيسية في اليوم الواحد لضمان الاستمتاع دون إرهاق</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card" style="border-top: 5px solid #2196F3;">
+                    <div class="floating-icon">⏰</div>
+                    <div class="activity-content">
+                        <h3 class="activity-title" style="color: #2196F3;">وقت الاستراحة</h3>
+                        <p class="activity-description">تأكد من تخصيص وقت كافٍ للاستراحة بين الأنشطة للاستمتاع بكل لحظة</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card" style="border-top: 5px solid #FF9800;">
+                    <div class="floating-icon">📅</div>
+                    <div class="activity-content">
+                        <h3 class="activity-title" style="color: #FF9800;">الحجز المسبق</h3>
+                        <p class="activity-description">احجز الأنشطة البحرية مسبقاً خاصة في موسم الذروة (ديسمبر - أبريل)</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card" style="border-top: 5px solid #E91E63;">
+                    <div class="floating-icon">🧴</div>
+                    <div class="activity-content">
+                        <h3 class="activity-title" style="color: #E91E63;">الحماية من الشمس</h3>
+                        <p class="activity-description">اصطحب واقي الشمس والملابس المناسبة للأنشطة المائية - الشمس قوية جداً!</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card" style="border-top: 5px solid #9C27B0;">
+                    <div class="floating-icon">💰</div>
+                    <div class="activity-content">
+                        <h3 class="activity-title" style="color: #9C27B0;">العملة المحلية</h3>
+                        <p class="activity-description">الروبية الموريشية هي العملة المحلية، لكن الدولار واليورو مقبولان في معظم الأماكن السياحية</p>
+                    </div>
+                </div>
+                
+                <div class="activity-card" style="border-top: 5px solid #607D8B;">
+                    <div class="floating-icon">🌊</div>
+                    <div class="activity-content">
+                        <h3 class="activity-title" style="color: #607D8B;">الأنشطة المائية</h3>
+                        <p class="activity-description">أفضل وقت للأنشطة المائية من 9 صباحاً حتى 4 عصراً عندما تكون المياه هادئة والرؤية واضحة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Summary -->
+        <div class="summary-section">
+            <h2 class="text-5xl font-bold mb-4" style="font-family: 'Amiri', serif;">🌺 ملخص الرحلة الاستثنائية</h2>
+            <p class="text-xl opacity-80 mb-8">14 يوم من المتعة والاسترخاء في أجمل جزر العالم</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">🏝️</div>
+                    <div class="stat-number">14</div>
+                    <div class="stat-label">يوم في موريشيوس</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🏨</div>
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">فندق فاخر</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-number">35+</div>
+                    <div class="stat-label">نشاط متنوع</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">✨</div>
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">ذكريات لا تُنسى</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-12" style="background: rgba(0,0,0,0.3);">
+        <h3 class="text-4xl font-bold mb-4" style="font-family: 'Amiri', serif;">🌺 موريشيوس تنتظرك 🌺</h3>
+        <p class="text-xl opacity-80">رحلة استثنائية في أجمل جزر المحيط الهندي</p>
+    </footer>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'977602d0e2015928',t:'MTc1NjU3NDk3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
